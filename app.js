@@ -863,17 +863,13 @@ function drawStageToCanvas() {
 
   if (prevText) {
     ctx.font = `500 ${subSize}px Outfit, sans-serif`;
-    ctx.fillStyle = "rgba(248, 250, 252, 0.58)";
+    ctx.fillStyle = "rgba(248, 250, 252, 0.85)";
     ctx.fillText(prevText, W / 2, baseY - currSize * 1.15, W - 120);
   }
 
   if (currText) {
     ctx.font = `800 ${currSize}px Outfit, sans-serif`;
-    const textGrad = ctx.createLinearGradient(W * 0.25, 0, W * 0.75, 0);
-    textGrad.addColorStop(0, "#ffffff");
-    textGrad.addColorStop(0.55, "#fbcfe8");
-    textGrad.addColorStop(1, "#a5f3fc");
-    ctx.fillStyle = textGrad;
+    ctx.fillStyle = "#fff176";
 
     const wrapped = wrapCanvasText(ctx, currText, W - 140);
     wrapped.slice(0, 2).forEach((line, idx) => {
@@ -884,7 +880,7 @@ function drawStageToCanvas() {
 
   if (nextText) {
     ctx.font = `500 ${subSize}px Outfit, sans-serif`;
-    ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
+    ctx.fillStyle = "rgba(248, 250, 252, 0.92)";
     ctx.fillText(nextText, W / 2, baseY + currSize * 1.18, W - 120);
   }
 
