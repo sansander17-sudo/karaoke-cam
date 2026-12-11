@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -17,16 +17,27 @@
     <!-- Top Header / YouTube Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🎤</div>
-        <div>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </div>
+        <div class="brand-copy">
           <h1>SingStage</h1>
-          <p class="brand-sub">Paste YouTube Music • Sing on Camera • Record</p>
+          <p class="brand-sub">PASTE YOUTUBE MUSIC • SING ON CAMERA • RECORD</p>
         </div>
       </div>
 
       <form id="ytForm" class="yt-form" autocomplete="off">
         <div class="input-wrap">
-          <span class="input-icon" aria-hidden="true">▶</span>
+          <span class="input-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </span>
           <input
             id="ytUrlInput"
             type="text"
@@ -34,9 +45,12 @@
             aria-label="YouTube URL"
           />
         </div>
-        <button type="submit" class="btn btn-primary">Load Song</button>
-        <button type="button" id="demoBtn" class="btn btn-ghost" title="Try a built-in demo beat without YouTube">
-          ✨ Try Demo
+        <button type="submit" class="btn btn-primary">LOAD SONG</button>
+        <button type="button" id="demoBtn" class="btn btn-lime" title="Try a built-in demo beat without YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          TRY DEMO
         </button>
       </form>
     </header>
@@ -46,19 +60,28 @@
       <!-- Camera + Lyrics Stage -->
       <section class="stage-column">
         <div id="stageContainer" class="stage-container">
-          <!-- Hidden raw video feed; composited or displayed cleanly -->
+          <!-- Raw video feed -->
           <video id="cameraVideo" class="camera-video mirrored" autoplay playsinline muted></video>
 
           <!-- Empty/Permission State Overlay -->
           <div id="cameraPlaceholder" class="camera-placeholder">
             <div class="placeholder-card">
-              <div class="placeholder-icon">📸</div>
-              <h2>Turn on your camera to take the stage</h2>
+              <div class="placeholder-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+              <h2>TURN ON YOUR CAMERA TO TAKE THE STAGE</h2>
               <p>
                 Your camera and recordings stay 100% private in your browser — nothing is uploaded anywhere.
               </p>
               <button id="enableCameraBtn" class="btn btn-primary btn-lg">
-                Enable Camera &amp; Mic
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                </svg>
+                ENABLE CAMERA &amp; MIC
               </button>
               <p id="cameraErrorMsg" class="error-text hidden"></p>
             </div>
@@ -67,30 +90,45 @@
           <!-- Status Badges (Top of Stage) -->
           <div class="stage-hud-top">
             <div class="hud-left">
+              <span class="badge badge-stamp">CAMERA FEED • CAM_01</span>
               <span id="recBadge" class="badge badge-rec hidden">
                 <span class="rec-dot"></span>
                 REC <span id="recTimer">00:00</span>
               </span>
               <span id="songBadge" class="badge badge-song hidden">
-                🎵 <span id="songBadgeText">Ready</span>
+                <span class="badge-tag">TRACK</span>
+                <span id="songBadgeText">Ready</span>
               </span>
             </div>
             <div class="hud-right">
               <span id="syncOffsetBadge" class="badge badge-subtle hidden">
-                Sync: <strong id="syncOffsetValue">0.0s</strong>
+                SYNC: <strong id="syncOffsetValue">0.0s</strong>
               </span>
-              <button id="stageFullscreenBtn" class="btn btn-ghost btn-sm stage-fullscreen-btn" type="button" aria-label="View camera stage fullscreen" title="View camera stage fullscreen">
-                ⛶ Fullscreen
+              <button
+                id="stageFullscreenBtn"
+                class="btn btn-surface btn-sm stage-fullscreen-btn"
+                type="button"
+                aria-label="View camera stage fullscreen"
+                title="View camera stage fullscreen"
+              >
+                ⛶ FULLSCREEN
               </button>
             </div>
           </div>
 
           <!-- Live Karaoke Lyrics Overlay -->
-          <div id="lyricsOverlay" class="lyrics-overlay pos-bottom">
+          <div id="lyricsOverlay" class="lyrics-overlay pos-bottom size-md">
             <div id="lyricsCard" class="lyrics-card">
-              <div id="lyricPrev" class="lyric-line lyric-prev"></div>
-              <div id="lyricCurrent" class="lyric-line lyric-current">
-                Paste a YouTube link above or click <strong>Try Demo</strong> to start singing!
+              <div class="lyric-banner">
+                <svg class="starburst" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 1 14.8 8.2 22.5 6.5 17.5 12.5 22.5 18.5 14.8 16.8 12 23 9.2 16.8 1.5 18.5 6.5 12.5 1.5 6.5 9.2 8.2 12 1" />
+                </svg>
+                <div id="lyricCurrent" class="lyric-line lyric-current">
+                  PASTE A YOUTUBE LINK ABOVE OR CLICK TRY DEMO TO START SINGING!
+                </div>
+                <svg class="starburst" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 1 14.8 8.2 22.5 6.5 17.5 12.5 22.5 18.5 14.8 16.8 12 23 9.2 16.8 1.5 18.5 6.5 12.5 1.5 6.5 9.2 8.2 12 1" />
+                </svg>
               </div>
               <div id="lyricNext" class="lyric-line lyric-next"></div>
             </div>
@@ -101,20 +139,34 @@
         <div class="controls-bar">
           <div class="controls-group">
             <button id="toggleCamBtn" class="btn btn-control" title="Turn camera on/off">
-              📹 <span id="toggleCamLabel">Camera On</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" />
+              </svg>
+              <span id="toggleCamLabel">Camera On</span>
             </button>
             <button id="toggleMicBtn" class="btn btn-control" title="Mute/unmute mic for recording">
-              🎙️ <span id="toggleMicLabel">Mic On</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              </svg>
+              <span id="toggleMicLabel">Mic On</span>
             </button>
             <button id="mirrorBtn" class="btn btn-control active" title="Mirror camera horizontally">
-              🪞 Mirror
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span>MIRROR</span>
             </button>
             <select id="filterSelect" class="select-control" aria-label="Camera filter">
-              <option value="none">Filter: Natural</option>
-              <option value="neon">Filter: Neon Stage</option>
-              <option value="warm">Filter: Warm Sunset</option>
-              <option value="bw">Filter: Classic B&amp;W</option>
-              <option value="vintage">Filter: Retro VHS</option>
+              <option value="none">FILTER: NATURAL</option>
+              <option value="neon">FILTER: NEON STAGE</option>
+              <option value="warm">FILTER: WARM SUNSET</option>
+              <option value="bw">FILTER: CLASSIC B&amp;W</option>
+              <option value="vintage">FILTER: RETRO VHS</option>
             </select>
           </div>
 
@@ -123,8 +175,8 @@
               <span class="rec-btn-dot"></span>
               <span id="recordBtnLabel">Start Recording</span>
             </button>
-            <button id="tabAudioBtn" class="btn btn-ghost btn-sm" title="Optional: capture browser tab audio while wearing headphones">
-              🎧 + Tab Audio
+            <button id="tabAudioBtn" class="btn btn-surface btn-sm" title="Optional: capture browser tab audio while wearing headphones">
+              + Tab Audio
             </button>
           </div>
         </div>
@@ -132,15 +184,23 @@
         <!-- Recording Output Preview (shown after recording) -->
         <div id="recordingPanel" class="panel recording-panel hidden">
           <div class="panel-header">
-            <h3>🎬 Your Karaoke Recording</h3>
-            <button id="closeRecordingBtn" class="btn btn-ghost btn-sm">✕</button>
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" />
+                <line x1="7" y1="2" x2="7" y2="22" />
+                <line x1="17" y1="2" x2="17" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+              </svg>
+              YOUR KARAOKE RECORDING
+            </h3>
+            <button id="closeRecordingBtn" class="btn btn-surface btn-xs" aria-label="Close recording preview">✕</button>
           </div>
           <video id="recordedPreview" class="recorded-preview" controls playsinline></video>
           <div class="recording-actions">
             <a id="downloadRecordingLink" class="btn btn-primary" download="singstage-karaoke.webm">
-              ⬇ Download Video
+              ↓ DOWNLOAD VIDEO
             </a>
-            <span class="hint-text">Tip: Lyrics are burned right onto your video!</span>
+            <span class="hint-text">TIP: LYRICS ARE BURNED RIGHT ONTO YOUR VIDEO.</span>
           </div>
         </div>
       </section>
@@ -150,23 +210,40 @@
         <!-- YouTube Player Card -->
         <section class="panel player-panel">
           <div class="panel-header">
-            <h3>📺 Music Player</h3>
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              MUSIC PLAYER
+            </h3>
             <span id="playerStatus" class="status-pill">No song loaded</span>
           </div>
 
           <div class="yt-player-frame">
             <div id="ytPlayerMount"></div>
             <div id="ytEmptyState" class="yt-empty-state">
+              <svg class="zine-tape-art" width="76" height="48" viewBox="0 0 96 60" fill="none" aria-hidden="true">
+                <circle cx="66" cy="30" r="22" fill="#0D0D0D" stroke="#0D0D0D" stroke-width="2" />
+                <circle cx="66" cy="30" r="8" fill="#C8FF00" stroke="#0D0D0D" stroke-width="2" />
+                <circle cx="66" cy="30" r="2.5" fill="#0D0D0D" />
+                <rect x="6" y="12" width="56" height="36" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="2.5" />
+                <rect x="12" y="18" width="44" height="14" fill="#0D0D0D" />
+                <circle cx="23" cy="25" r="3.5" fill="#FFFFFF" />
+                <circle cx="45" cy="25" r="3.5" fill="#FFFFFF" />
+                <polygon points="16 48 21 38 47 38 52 48" fill="#C8FF00" stroke="#0D0D0D" stroke-width="2" />
+              </svg>
               <p>Paste any YouTube or YouTube Music URL above to load the music.</p>
             </div>
             <div id="demoPlayerState" class="demo-player-state hidden">
               <div class="demo-visualizer">
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
-              <p class="demo-title">Synth Pop Karaoke Demo</p>
+              <p class="demo-title">SYNTH POP KARAOKE DEMO</p>
               <div class="demo-controls">
                 <button id="demoPlayPauseBtn" class="btn btn-primary btn-sm">▶ Play</button>
-                <button id="demoRestartBtn" class="btn btn-ghost btn-sm">↺ Restart</button>
+                <button id="demoRestartBtn" class="btn btn-surface btn-sm">↺ Restart</button>
                 <span id="demoTimeDisplay" class="demo-time">00:00 / 00:36</span>
               </div>
             </div>
@@ -178,11 +255,17 @@
         <!-- Lyrics Control & Sync Card -->
         <section class="panel lyrics-panel">
           <div class="panel-header">
-            <h3>📝 Lyrics &amp; Sync</h3>
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" />
+              </svg>
+              LYRICS &amp; SYNC
+            </h3>
             <div class="sync-controls" title="Shift lyrics earlier or later to match the video intro">
-              <button id="syncMinusBtn" class="btn btn-ghost btn-xs">-0.5s</button>
-              <button id="syncResetBtn" class="btn btn-ghost btn-xs">0s</button>
-              <button id="syncPlusBtn" class="btn btn-ghost btn-xs">+0.5s</button>
+              <span class="sync-prefix">SYNC:</span>
+              <button id="syncMinusBtn" class="btn btn-surface btn-xs">-0.5s</button>
+              <button id="syncResetBtn" class="btn btn-surface btn-xs">0s</button>
+              <button id="syncPlusBtn" class="btn btn-surface btn-xs">+0.5s</button>
             </div>
           </div>
 
@@ -194,60 +277,73 @@
               placeholder="Search song &amp; artist for lyrics..."
               aria-label="Search lyrics"
             />
-            <button type="submit" class="btn btn-secondary btn-sm">Find</button>
+            <button type="submit" class="btn btn-lime btn-sm">
+              FIND
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
           </form>
 
           <!-- Overlay Style Options -->
           <div class="style-row">
             <label class="inline-label">
-              Position
+              <span>POSITION:</span>
               <select id="lyricsPosSelect" class="select-control select-sm">
-                <option value="bottom">Bottom</option>
-                <option value="center">Center</option>
-                <option value="top">Top</option>
+                <option value="bottom">BOTTOM</option>
+                <option value="center">CENTER</option>
+                <option value="top">TOP</option>
               </select>
             </label>
             <label class="inline-label">
-              Size
+              <span>SIZE:</span>
               <select id="lyricsSizeSelect" class="select-control select-sm">
-                <option value="sm">Small</option>
-                <option value="md" selected>Medium</option>
-                <option value="lg">Large</option>
+                <option value="sm">SMALL</option>
+                <option value="md" selected>MEDIUM</option>
+                <option value="lg">LARGE</option>
               </select>
             </label>
           </div>
 
           <!-- Tabs: Results / Paste LRC / Full Lyrics -->
           <div class="tabs">
-            <button class="tab-btn active" data-tab="queue">Synced View</button>
-            <button class="tab-btn" data-tab="results">Search Results</button>
-            <button class="tab-btn" data-tab="custom">Paste Lyrics</button>
+            <button class="tab-btn active" data-tab="queue">SYNCED VIEW</button>
+            <button class="tab-btn" data-tab="results">SEARCH RESULTS</button>
+            <button class="tab-btn" data-tab="custom">PASTE LYRICS</button>
           </div>
 
-          <div id="tab-queue" class="tab-pane active">
-            <div id="lyricsTimeline" class="lyrics-timeline">
-              <p class="muted-center">Lyrics will appear here once a song is loaded.</p>
+          <div class="tab-box">
+            <span class="corner-mark tl" aria-hidden="true"></span>
+            <span class="corner-mark tr" aria-hidden="true"></span>
+            <span class="corner-mark bl" aria-hidden="true"></span>
+            <span class="corner-mark br" aria-hidden="true"></span>
+
+            <div id="tab-queue" class="tab-pane active">
+              <div id="lyricsTimeline" class="lyrics-timeline">
+                <p class="muted-center">Lyrics will appear here once a song is loaded.</p>
+              </div>
             </div>
-          </div>
 
-          <div id="tab-results" class="tab-pane">
-            <div id="lyricsResultsList" class="lyrics-results-list">
-              <p class="muted-center">Search above or load a YouTube song to see lyric matches from LRCLIB.</p>
+            <div id="tab-results" class="tab-pane">
+              <div id="lyricsResultsList" class="lyrics-results-list">
+                <p class="muted-center">Search above or load a YouTube song to see lyric matches from LRCLIB.</p>
+              </div>
             </div>
-          </div>
 
-          <div id="tab-custom" class="tab-pane">
-            <textarea
-              id="customLyricsInput"
-              rows="6"
-              placeholder="Paste .lrc timestamped lyrics (e.g. [00:12.50] Hello world) or plain lyrics..."
-            ></textarea>
-            <div class="custom-actions">
-              <button id="applyCustomLyricsBtn" class="btn btn-primary btn-sm">Apply Lyrics</button>
-              <label class="btn btn-ghost btn-sm file-upload-btn">
-                📂 Load .lrc File
-                <input id="lrcFileInput" type="file" accept=".lrc,.txt" hidden />
-              </label>
+            <div id="tab-custom" class="tab-pane">
+              <textarea
+                id="customLyricsInput"
+                rows="6"
+                placeholder="Paste .lrc timestamped lyrics (e.g. [00:12.50] Hello world) or plain lyrics..."
+              ></textarea>
+              <div class="custom-actions">
+                <button id="applyCustomLyricsBtn" class="btn btn-primary btn-sm">APPLY LYRICS</button>
+                <label class="btn btn-surface btn-sm file-upload-btn">
+                  LOAD .LRC FILE
+                  <input id="lrcFileInput" type="file" accept=".lrc,.txt" hidden />
+                </label>
+              </div>
             </div>
           </div>
         </section>
