@@ -48,6 +48,8 @@ const state = {
 
 // DOM references
 const el = {
+  stageContainer: document.getElementById("stageContainer"),
+  stageFullscreenBtn: document.getElementById("stageFullscreenBtn"),
   ytForm: document.getElementById("ytForm"),
   ytUrlInput: document.getElementById("ytUrlInput"),
   demoBtn: document.getElementById("demoBtn"),
@@ -1052,6 +1054,28 @@ function updateSyncOffset(delta) {
   updateActiveLyricDisplay(getCurrentPlaybackTime(), true);
 }
 
+function updateStageFullscreenButton() {
+  const isFullscreen = document.fullscreenElement === el.stageContainer;
+  const label = isFullscreen ? "⤢ Exit Fullscreen" : "⛶ Fullscreen";
+  const description = isFullscreen ? "Exit fullscreen" : "View camera stage fullscreen";
+  el.stageFullscreenBtn.textContent = label;
+  el.stageFullscreenBtn.setAttribute("aria-label", description);
+  el.stageFullscreenBtn.title = description;
+}
+
+async function toggleStageFullscreen() {
+  try {
+    if (document.fullscreenElement === el.stageContainer) {
+      await document.exitFullscreen();
+    } else {
+      await el.stageContainer.requestFullscreen();
+    }
+  } catch (error) {
+    console.error("Unable to change camera stage fullscreen state:", error);
+    alert("Fullscreen mode couldn't be started. Please check your browser permissions and try again.");
+  }
+}
+
 function initEventListeners() {
   el.ytForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1079,6 +1103,8 @@ function initEventListeners() {
   el.enableCameraBtn.addEventListener("click", enableCameraAndMic);
   el.toggleCamBtn.addEventListener("click", toggleCamera);
   el.toggleMicBtn.addEventListener("click", toggleMic);
+  el.stageFullscreenBtn.addEventListener("click", toggleStageFullscreen);
+  document.addEventListener("fullscreenchange", updateStageFullscreenButton);
 
   el.mirrorBtn.addEventListener("click", () => {
     state.mirrored = !state.mirrored;
@@ -1151,5 +1177,6 @@ function initEventListeners() {
 }
 
 initEventListeners();
+updateStageFullscreenButton();
 updateCameraControlButtons();
 updateDemoTimeUI();
